@@ -86,7 +86,23 @@ def read_config(path):
         'rpdbKey': values.get('rpdb_key', '').strip(),
         # Trakt (Home Settings > Trakt): only the Client ID of the person's own API app; no secret (device code with PKCE).
         'traktClientId': values.get('trakt_client_id', '').strip(),
+        # Maison (web/maison.js): a read-only JSON endpoint on the home network (temperatures, car, alerts, a message).
+        'maisonUrl': lan_url(values.get('maison_url', '').strip(), 'maison_url'),
+        # What the screensaver starts as before Home Settings changes it: photos or clock.
+        'saverStyle': 'clock' if values.get('screensaver_style', '').strip().lower() == 'clock' else 'photos',
     }
+
+
+def lan_url(url, key):
+    """Plain http only to the home network, as build.sh's lan_server: a private address or a local name."""
+    if not url.startswith('http://'):
+        return url
+    host = re.sub(r'[:/].*$', '', url[len('http://'):])
+    private = (re.match(r'^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)', host) or '.' not in host
+               or host.endswith(('.local', '.lan', '.home.arpa')))
+    if not private:
+        sys.exit('config.properties: %s may be http:// only on your own network (got %s)' % (key, host))
+    return url
 
 
 def coins():

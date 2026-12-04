@@ -1,0 +1,62 @@
+/* Maison (maison.js): the house's line next to the quotes, on the clock screensaver, and the message at the top. */
+
+#quotes .maison .m { display: inline-block; margin-left: 24px; }
+#quotes .maison svg { width: 20px; height: 20px; vertical-align: -3px; margin-right: 6px; fill: currentColor; opacity: 0.8; }
+#quotes .maison .alert { color: #C25400; font-weight: 600; }
+.night #quotes .maison .alert { color: #FFB066; }
+
+/* The message: a pill at the top centre, above every layer (the screensavers included). */
+#tvmsg {
+  position: absolute; left: 0; right: 0; top: 24px; z-index: 6;
+  margin: 0 auto; width: -webkit-fit-content; width: fit-content; max-width: 1500px;
+  padding: 14px 34px 14px 18px; border-radius: 40px;
+  background: rgba(255, 255, 255, 0.86); color: #1D1D1F;
+  -webkit-box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  font-size: 28px; line-height: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; visibility: hidden; -webkit-transform: translateY(-16px); transform: translateY(-16px);
+  -webkit-transition: opacity 0.6s, -webkit-transform 0.6s, visibility 0s 0.6s;
+  transition: opacity 0.6s, transform 0.6s, visibility 0s 0.6s;
+}
+#tvmsg.on { opacity: 1; visibility: visible; -webkit-transform: none; transform: none; -webkit-transition-delay: 0s; transition-delay: 0s; }
+#tvmsg .ic { display: inline-block; width: 46px; height: 46px; margin-right: 18px; border-radius: 50%; background: #03A9F4; vertical-align: top; text-align: center; }
+#tvmsg .ic svg { width: 24px; height: 24px; margin-top: 12px; fill: #FFF; }
+#tvmsg .by { margin-left: 16px; font-size: 22px; color: #6E6E73; }
+.night #tvmsg, #ambient.on ~ #tvmsg, #saver.on ~ #tvmsg { background: rgba(40, 40, 46, 0.8); color: #F5F5F7; -webkit-box-shadow: none; box-shadow: none; }
+.night #tvmsg .by, #ambient.on ~ #tvmsg .by, #saver.on ~ #tvmsg .by { color: rgba(245, 245, 247, 0.55); }
+
+/* C: the clock screensaver, darker, over a slow dark aurora that never stays put (no burn-in). */
+#ambient { background: #000; overflow: hidden; }
+#ambient:before {
+  content: ''; position: absolute; left: -480px; top: -270px; width: 2880px; height: 1620px;
+  background:
+    -webkit-radial-gradient(30% 40%, circle, rgba(36, 58, 92, 0.42), rgba(36, 58, 92, 0) 32%),
+    -webkit-radial-gradient(68% 62%, circle, rgba(70, 38, 92, 0.32), rgba(70, 38, 92, 0) 30%),
+    -webkit-radial-gradient(50% 85%, circle, rgba(20, 70, 70, 0.28), rgba(20, 70, 70, 0) 28%);
+  background:
+    radial-gradient(circle at 30% 40%, rgba(36, 58, 92, 0.42), rgba(36, 58, 92, 0) 32%),
+    radial-gradient(circle at 68% 62%, rgba(70, 38, 92, 0.32), rgba(70, 38, 92, 0) 30%),
+    radial-gradient(circle at 50% 85%, rgba(20, 70, 70, 0.28), rgba(20, 70, 70, 0) 28%);
+  -webkit-animation: maisonAurora 240s ease-in-out infinite alternate; animation: maisonAurora 240s ease-in-out infinite alternate;
+  -webkit-animation-play-state: paused; animation-play-state: paused;
+}
+#ambient.on:before { -webkit-animation-play-state: running; animation-play-state: running; }
+@-webkit-keyframes maisonAurora {
+  0% { -webkit-transform: translate(0, 0) rotate(0deg); }
+  33% { -webkit-transform: translate(260px, -120px) rotate(14deg); }
+  66% { -webkit-transform: translate(-220px, 140px) rotate(-10deg); }
+  100% { -webkit-transform: translate(180px, 90px) rotate(20deg); }
+}
+@keyframes maisonAurora {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(260px, -120px) rotate(14deg); }
+  66% { transform: translate(-220px, 140px) rotate(-10deg); }
+  100% { transform: translate(180px, 90px) rotate(20deg); }
+}
+#ambient .clock { color: rgba(245, 245, 247, 0.78); }
+#ambient .date { color: rgba(245, 245, 247, 0.42); }
+#ambient .temp { color: rgba(245, 245, 247, 0.72); }
+#ambient .cond { color: rgba(245, 245, 247, 0.42); }
+#ambient .maison { position: absolute; left: 108px; top: 600px; font-size: 34px; color: rgba(245, 245, 247, 0.62); white-space: nowrap; }
+#ambient .maison .m { display: inline-block; margin-right: 46px; }
+#ambient .maison svg { width: 30px; height: 30px; vertical-align: -4px; margin-right: 10px; fill: currentColor; opacity: 0.8; }
+#ambient .maison .alert { color: #FFB066; }

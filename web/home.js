@@ -537,6 +537,7 @@
       coin(coins[i], item);
       el('span', '', item, Data.compact(Data.prices[coins[i]]));
     }
+    if (window.Maison && Maison.on) Maison.chips(q);   // the house's line (maison.js)
   }
 
   // MARK: - Picks and background
@@ -2037,6 +2038,7 @@
     var side = el('div', 'side', shift);
     el('div', 'temp', side);
     el('div', 'cond', side);
+    if (window.Maison && Maison.on) Maison.ambient(shift);   // the house's line under the date (maison.js)
     ambientOn = true;
     setClass(a, 'on', true);
     ambientTimer = setInterval(tickAmbient, 30000);
