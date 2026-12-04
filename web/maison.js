@@ -81,6 +81,55 @@ var Maison = (function () {
       a.appendChild(box);
     }
     box.innerHTML = items(true).join('');
+    pictures(a.parentNode);
+  }
+
+  // MARK: - The screensaver's pictures: paintings and places of the world, served by the same endpoint, one every
+  // 90 s with a crossfade and a slow zoom, so nothing stays put on the panel.
+
+  var PICTURE_EVERY = 90000, pictureTimer = 0, pictureFront = 0, pictureOrder = [], pictureAt = 0;
+
+  function origin() {
+    var m = /^(https?:\/\/[^\/]+)/.exec(URL);
+    return m ? m[1] : '';
+  }
+
+  function pictures(holder) {
+    var list = data && data.fonds;
+    if (!holder || !list || !list.length || holder.querySelector('.fonds')) return;
+    var box = document.createElement('div');
+    box.className = 'fonds';
+    box.innerHTML = '<div class="img"></div><div class="img"></div><div class="veil"></div><div class="legend"></div>';
+    holder.insertBefore(box, holder.firstChild);
+    clearTimeout(pictureTimer);
+    nextPicture(box);
+  }
+
+  function nextPicture(box) {
+    var list = data && data.fonds;
+    if (!box.parentNode || !box.parentNode.className.match(/\bon\b/) || !list || !list.length) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      return;
+    }
+    if (pictureAt >= pictureOrder.length) {   // every picture once, in a new order each round
+      pictureOrder = [];
+      for (var i = 0; i < list.length; i++) pictureOrder.splice(Math.floor(Math.random() * (i + 1)), 0, i);
+      pictureAt = 0;
+    }
+    var f = list[pictureOrder[pictureAt++] % list.length];
+    var imgs = box.querySelectorAll('.img'), next = imgs[1 - pictureFront], prev = imgs[pictureFront];
+    var probe = new Image();
+    probe.onload = function () {
+      next.style.backgroundImage = 'url("' + probe.src + '")';
+      next.className = 'img';   // back to its start size, without a transition
+      next.offsetWidth;   // eslint-disable-line no-unused-expressions
+      next.className = 'img on zoom';
+      prev.className = 'img zoom';
+      box.querySelector('.legend').textContent = f.legende || '';
+      pictureFront = 1 - pictureFront;
+    };
+    probe.src = origin() + f.url;
+    pictureTimer = setTimeout(function () { nextPicture(box); }, PICTURE_EVERY);
   }
 
   /** The message at the top of the screen, over everything, while Home Assistant has one. */

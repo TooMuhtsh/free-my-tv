@@ -60,3 +60,14 @@
 #ambient .maison .m { display: inline-block; margin-right: 46px; }
 #ambient .maison svg { width: 30px; height: 30px; vertical-align: -4px; margin-right: 10px; fill: currentColor; opacity: 0.8; }
 #ambient .maison .alert { color: #FFB066; }
+
+/* C: paintings and places behind the clock, darkened on the left for the time, slowly zooming. */
+#ambient .fonds { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#ambient .fonds .img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background-size: cover; background-position: center; opacity: 0; -webkit-transform: scale(1); transform: scale(1); -webkit-transition: opacity 2.4s; transition: opacity 2.4s; }
+#ambient .fonds .img.zoom { -webkit-transform: scale(1.08); transform: scale(1.08); -webkit-transition: opacity 2.4s, -webkit-transform 92s linear; transition: opacity 2.4s, transform 92s linear; }
+#ambient .fonds .img.on { opacity: 1; }
+#ambient .fonds .veil { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  background: -webkit-linear-gradient(left, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.3));
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.3)); }
+#ambient .fonds .legend { position: absolute; right: 60px; bottom: 40px; max-width: 900px; font-size: 20px; color: rgba(245, 245, 247, 0.6); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ambient .shift { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
