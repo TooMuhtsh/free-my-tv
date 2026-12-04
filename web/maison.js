@@ -152,6 +152,22 @@ var Maison = (function () {
     chips();
     ambient();
     message();
+    update();
+  }
+
+  /**
+   * A newer build on the home server (boot.js): start again with it, but only while the clock screensaver shows,
+   * so nobody is in the middle of something. Also when this start came from the package because the server was away.
+   */
+  function update() {
+    var v = data && data.version;
+    if (!v || !window.BOOT_URL || v === window.BOOT_VERSION || !document.querySelector('#ambient.on')) return;
+    try {   // at most once every 10 minutes, should the server keep failing halfway
+      var last = +sessionStorage.getItem('fmtv.bootReload') || 0;
+      if (Date.now() - last < 600000) return;
+      sessionStorage.setItem('fmtv.bootReload', String(Date.now()));
+    } catch (e) {}
+    location.reload();
   }
 
   function poll() {
