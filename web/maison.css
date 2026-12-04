@@ -88,3 +88,4 @@
 #sky .home-fonds .legend { position: absolute; right: 80px; top: 228px; max-width: 760px; font-size: 19px; color: rgba(60, 60, 67, 0.7); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .night #sky .home-fonds .legend { color: rgba(245, 245, 247, 0.6); }
 .drawer-open #sky .home-fonds .legend { opacity: 0; }
+.no-picks #quotes, .no-picks #clock, #sky .home-fonds .legend { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
