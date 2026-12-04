@@ -84,52 +84,66 @@ var Maison = (function () {
     pictures(a.parentNode);
   }
 
-  // MARK: - The screensaver's pictures: paintings and places of the world, served by the same endpoint, one every
-  // 90 s with a crossfade and a slow zoom, so nothing stays put on the panel.
-
-  var PICTURE_EVERY = 90000, pictureTimer = 0, pictureFront = 0, pictureOrder = [], pictureAt = 0;
+  // MARK: - Pictures: paintings and places of the world, served by the same endpoint, with a crossfade and a slow
+  // zoom, so nothing stays put on the panel. One slideshow behind the screensaver's clock (every 90 s), one behind
+  // the home screen while it has no picks (every 3 minutes).
 
   function origin() {
     var m = /^(https?:\/\/[^\/]+)/.exec(URL);
     return m ? m[1] : '';
   }
 
-  function pictures(holder) {
-    var list = data && data.fonds;
-    if (!holder || !list || !list.length || holder.querySelector('.fonds')) return;
-    var box = document.createElement('div');
-    box.className = 'fonds';
-    box.innerHTML = '<div class="img"></div><div class="img"></div><div class="veil"></div><div class="legend"></div>';
-    holder.insertBefore(box, holder.firstChild);
-    clearTimeout(pictureTimer);
-    nextPicture(box);
+  /** A slideshow in `cls` boxes: alive(box) says whether it should go on, else the box goes. */
+  function Slideshow(cls, every, alive) {
+    var timer = 0, front = 0, order = [], at = 0;
+
+    function next(box) {
+      var list = data && data.fonds;
+      if (!box.parentNode || !alive(box) || !list || !list.length) {
+        if (box.parentNode) box.parentNode.removeChild(box);
+        return;
+      }
+      if (at >= order.length) {   // every picture once, in a new order each round
+        order = [];
+        for (var i = 0; i < list.length; i++) order.splice(Math.floor(Math.random() * (i + 1)), 0, i);
+        at = 0;
+      }
+      var f = list[order[at++] % list.length];
+      var imgs = box.querySelectorAll('.img'), incoming = imgs[1 - front], outgoing = imgs[front];
+      var probe = new Image();
+      probe.onload = function () {
+        incoming.style.backgroundImage = 'url("' + probe.src + '")';
+        incoming.className = 'img';   // back to its start size, without a transition
+        incoming.offsetWidth;   // eslint-disable-line no-unused-expressions
+        incoming.className = 'img on zoom';
+        outgoing.className = 'img zoom';
+        box.querySelector('.legend').textContent = f.legende || '';
+        front = 1 - front;
+      };
+      probe.src = origin() + f.url;
+      timer = setTimeout(function () { next(box); }, every);
+    }
+
+    /** Starts it in `holder` (first child) unless it runs there already. */
+    return function (holder) {
+      var list = data && data.fonds;
+      if (!holder || !list || !list.length || holder.querySelector('.' + cls)) return;
+      var box = document.createElement('div');
+      box.className = 'fonds ' + cls;
+      box.innerHTML = '<div class="img"></div><div class="img"></div><div class="veil"></div><div class="legend"></div>';
+      holder.insertBefore(box, cls === 'home-fonds' ? holder.querySelector('.lift') : holder.firstChild);
+      clearTimeout(timer);
+      next(box);
+    };
   }
 
-  function nextPicture(box) {
-    var list = data && data.fonds;
-    if (!box.parentNode || !box.parentNode.className.match(/\bon\b/) || !list || !list.length) {
-      if (box.parentNode) box.parentNode.removeChild(box);
-      return;
-    }
-    if (pictureAt >= pictureOrder.length) {   // every picture once, in a new order each round
-      pictureOrder = [];
-      for (var i = 0; i < list.length; i++) pictureOrder.splice(Math.floor(Math.random() * (i + 1)), 0, i);
-      pictureAt = 0;
-    }
-    var f = list[pictureOrder[pictureAt++] % list.length];
-    var imgs = box.querySelectorAll('.img'), next = imgs[1 - pictureFront], prev = imgs[pictureFront];
-    var probe = new Image();
-    probe.onload = function () {
-      next.style.backgroundImage = 'url("' + probe.src + '")';
-      next.className = 'img';   // back to its start size, without a transition
-      next.offsetWidth;   // eslint-disable-line no-unused-expressions
-      next.className = 'img on zoom';
-      prev.className = 'img zoom';
-      box.querySelector('.legend').textContent = f.legende || '';
-      pictureFront = 1 - pictureFront;
-    };
-    probe.src = origin() + f.url;
-    pictureTimer = setTimeout(function () { nextPicture(box); }, PICTURE_EVERY);
+  var pictures = Slideshow('saver-fonds', 90000, function (box) { return /\bon\b/.test(box.parentNode.className); });
+  var homePictures = Slideshow('home-fonds', 180000, function () { return true; });
+
+  /** Behind the home screen: in the sky layer, over the plain gradient; home.css shows it only without picks. */
+  function homeBackground() {
+    var sky = document.getElementById('sky');
+    if (sky) homePictures(sky);
   }
 
   /** The message at the top of the screen, over everything, while Home Assistant has one. */
@@ -152,6 +166,7 @@ var Maison = (function () {
     chips();
     ambient();
     message();
+    homeBackground();
     update();
   }
 

@@ -62,12 +62,29 @@
 #ambient .maison .alert { color: #FFB066; }
 
 /* C: paintings and places behind the clock, darkened on the left for the time, slowly zooming. */
-#ambient .fonds { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
-#ambient .fonds .img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background-size: cover; background-position: center; opacity: 0; -webkit-transform: scale(1); transform: scale(1); -webkit-transition: opacity 2.4s; transition: opacity 2.4s; }
-#ambient .fonds .img.zoom { -webkit-transform: scale(1.08); transform: scale(1.08); -webkit-transition: opacity 2.4s, -webkit-transform 92s linear; transition: opacity 2.4s, transform 92s linear; }
-#ambient .fonds .img.on { opacity: 1; }
-#ambient .fonds .veil { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+#ambient .saver-fonds { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#ambient .saver-fonds .img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background-size: cover; background-position: center; opacity: 0; -webkit-transform: scale(1); transform: scale(1); -webkit-transition: opacity 2.4s; transition: opacity 2.4s; }
+#ambient .saver-fonds .img.zoom { -webkit-transform: scale(1.08); transform: scale(1.08); -webkit-transition: opacity 2.4s, -webkit-transform 92s linear; transition: opacity 2.4s, transform 92s linear; }
+#ambient .saver-fonds .img.on { opacity: 1; }
+#ambient .saver-fonds .veil { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
   background: -webkit-linear-gradient(left, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.3));
   background: linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 60%, rgba(0, 0, 0, 0.3)); }
-#ambient .fonds .legend { position: absolute; right: 60px; bottom: 40px; max-width: 900px; font-size: 20px; color: rgba(245, 245, 247, 0.6); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ambient .saver-fonds .legend { position: absolute; right: 60px; bottom: 40px; max-width: 900px; font-size: 20px; color: rgba(245, 245, 247, 0.6); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #ambient .shift { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+
+/* The home screen's background while it has no picks: the same pictures, over the sky, under the clock and shelf.
+   A light veil by day and a dark one by night keep the theme's text readable. */
+#sky .home-fonds { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; display: none; }
+.no-picks #sky .home-fonds { display: block; }
+#sky .home-fonds .img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; -webkit-transform: scale(1); transform: scale(1); -webkit-transition: opacity 2.4s; transition: opacity 2.4s; }
+#sky .home-fonds .img.zoom { -webkit-transform: scale(1.06); transform: scale(1.06); -webkit-transition: opacity 2.4s, -webkit-transform 182s linear; transition: opacity 2.4s, transform 182s linear; }
+#sky .home-fonds .img.on { opacity: 1; }
+#sky .home-fonds .veil { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  background: -webkit-linear-gradient(left, rgba(245, 245, 247, 0.78), rgba(245, 245, 247, 0.25) 55%, rgba(245, 245, 247, 0.15));
+  background: linear-gradient(to right, rgba(245, 245, 247, 0.78), rgba(245, 245, 247, 0.25) 55%, rgba(245, 245, 247, 0.15)); }
+.night #sky .home-fonds .veil {
+  background: -webkit-linear-gradient(left, rgba(11, 11, 13, 0.72), rgba(11, 11, 13, 0.3) 55%, rgba(11, 11, 13, 0.2));
+  background: linear-gradient(to right, rgba(11, 11, 13, 0.72), rgba(11, 11, 13, 0.3) 55%, rgba(11, 11, 13, 0.2)); }
+#sky .home-fonds .legend { position: absolute; right: 80px; top: 228px; max-width: 760px; font-size: 19px; color: rgba(60, 60, 67, 0.7); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.night #sky .home-fonds .legend { color: rgba(245, 245, 247, 0.6); }
+.drawer-open #sky .home-fonds .legend { opacity: 0; }
